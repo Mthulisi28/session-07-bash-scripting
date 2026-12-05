@@ -1,8 +1,12 @@
+
 #!/bin/bash
 
 # MZ-UCA DevOps Engineering
 # Session 07 - Bash Automation Toolkit
 
+VERSION="1.1.0"
+
+# Display welcome message
 show_greeting() {
     echo ""
     echo "======================================"
@@ -13,9 +17,11 @@ show_greeting() {
     echo ""
 }
 
+# Display application menu
 show_menu() {
     echo "======================================"
     echo "          AUTOMATION MENU"
+    echo "          Version: $VERSION"
     echo "======================================"
     echo "1. Display Greeting"
     echo "2. Learner Profile"
@@ -24,6 +30,7 @@ show_menu() {
     echo "======================================"
 }
 
+# Main application loop
 while true; do
 
     show_menu
@@ -31,22 +38,36 @@ while true; do
     read -r -p "Select an option (1-4): " choice
 
     case "$choice" in
+
         1)
             show_greeting
             ;;
+
         2)
-    	    bash ./learner-profile.sh
+            if [[ -f "./learner-profile.sh" ]]; then
+                bash ./learner-profile.sh
+            else
+                echo "ERROR: learner-profile.sh was not found."
+            fi
             ;;
+
         3)
-            bash ./system-report.sh
+            if [[ -f "./system-report.sh" ]]; then
+                bash ./system-report.sh
+            else
+                echo "ERROR: system-report.sh was not found."
+            fi
             ;;
+
         4)
             echo "Exiting Automation Toolkit. Goodbye!"
             break
             ;;
+
         *)
             echo "Invalid selection. Please choose between 1 and 4."
             ;;
+
     esac
 
     echo ""

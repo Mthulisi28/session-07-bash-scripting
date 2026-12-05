@@ -1,3 +1,4 @@
+
 # MZ-UCA DevOps Engineering
 ## Session 07 — Bash Scripting Fundamentals
 
@@ -33,6 +34,7 @@ session-07-bash-scripting/
 ├── system-report.sh
 ├── toolkit.sh
 └── README.md
+```
 
 ### Script Descriptions
 
@@ -56,3 +58,29 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/Mthulisi28/session-07-bash-scripting.git
+```
+
+### Application Execution Flow
+
+The automation toolkit acts as the main entry point.
+
+1. The user launches `toolkit.sh`.
+2. The application displays an interactive menu.
+3. The user selects an operation.
+4. The `case` statement evaluates the selection.
+5. The selected script executes.
+6. Control returns to the main menu.
+7. The application exits when the user selects option 4.
+
+### Engineering Practices
+
+This project demonstrates:
+
+- Modular script design.
+- Reusable functions.
+- Input validation.
+- Basic error handling.
+- Separation of responsibilities.
+- Command-line automation.
+- Version control using Git.
+
